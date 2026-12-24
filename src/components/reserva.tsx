@@ -10,6 +10,7 @@ const maisDias = (data: string, dias: number) => {
   const [a, m, d] = data.split("-").map(Number);
   return iso(new Date(a, m - 1, d + dias));
 };
+const noitesEntre = (de: string, ate: string) => Math.round((Date.parse(ate) - Date.parse(de)) / 86_400_000);
 const br = (data: string) => data.split("-").reverse().join("/");
 
 export function Reserva() {
@@ -19,6 +20,8 @@ export function Reserva() {
   const [adultos, setAdultos] = useState(2);
   const [criancas, setCriancas] = useState(0);
   const [acomodacao, setAcomodacao] = useState("Ainda não escolhi");
+  const noites = entrada && saida ? noitesEntre(entrada, saida) : 0;
+  const textoNoites = noites > 0 ? `${noites} ${noites === 1 ? "noite" : "noites"}` : "";
   const passaDoCasal = acomodacao.startsWith("Suíte") && adultos + criancas > 2;
 
   // A data de hoje vem do aparelho do hóspede, não do momento do build.
@@ -31,34 +34,39 @@ export function Reserva() {
       "Olá, Helena! Vi o site da Pousada Rubi e gostaria de consultar uma reserva.",
       "",
       `Entrada: ${br(entrada)}`,
-      `Saída: ${br(saida)}`,
+      `Saída: ${br(saida)} (${textoNoites})`,
       `Adultos: ${adultos}`,
       criancas > 0 ? `Crianças: ${criancas}` : "",
       `Acomodação: ${acomodacao}`,
       dados.get("roupa") ? "Quero incluir o kit de roupa de cama." : "",
     ];
     const texto = linhas.filter((l, i) => l || i === 1).join("\n");
-    window.open(linkWhatsApp(texto), "_blank", "noopener");
+    const link = linkWhatsApp(texto);
+    const aba = window.open(link, "_blank");
+    if (aba) aba.opener = null;
+    else window.location.href = link; // navegadores internos, como o do Instagram, bloqueiam nova aba
   }
 
   return (
     <form onSubmit={enviar} className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-[1fr_1fr_.65fr_.65fr_1.4fr]">
       <Campo rotulo="Entrada" id="entrada">
         <input
-          id="entrada" type="date" required className="campo" min={hoje || undefined} value={entrada}
+          id="entrada" type="date" required className={`campo ${entrada ? "" : "data-vazia"}`} min={hoje || undefined} value={entrada}
           onChange={(e) => {
             const v = e.target.value;
             setEntrada(v);
             if (v && saida && saida <= v) setSaida(maisDias(v, 1));
           }}
         />
+        {!entrada && <DataVazia />}
       </Campo>
-      <Campo rotulo="Saída" id="saida">
+      <Campo rotulo="Saída" id="saida" extra={textoNoites}>
         <input
-          id="saida" type="date" required className="campo" value={saida}
+          id="saida" type="date" required className={`campo ${saida ? "" : "data-vazia"}`} value={saida}
           min={entrada ? maisDias(entrada, 1) : hoje || undefined}
           onChange={(e) => setSaida(e.target.value)}
         />
+        {!saida && <DataVazia />}
       </Campo>
       <Campo rotulo="Adultos" id="adultos">
         <Numeros id="adultos" de={1} ate={10} valor={adultos} mudar={setAdultos} />
@@ -98,10 +106,17 @@ export function Reserva() {
   );
 }
 
-function Campo({ rotulo, id, className = "", children }: { rotulo: string; id: string; className?: string; children: React.ReactNode }) {
+function DataVazia() {
+  return <span aria-hidden className="pointer-events-none absolute bottom-3 left-3 text-tinta-suave">Escolher</span>;
+}
+
+function Campo({ rotulo, id, extra, className = "", children }: { rotulo: string; id: string; extra?: string; className?: string; children: React.ReactNode }) {
   return (
-    <div className={`min-w-0 ${className}`}>
-      <label htmlFor={id} className="mb-1 block text-sm font-semibold">{rotulo}</label>
+    <div className={`relative min-w-0 ${className}`}>
+      <div className="mb-1 flex justify-between text-sm">
+        <label htmlFor={id} className="font-semibold">{rotulo}</label>
+        {extra && <span role="status" className="text-tinta-suave">{extra}</span>}
+      </div>
       {children}
     </div>
   );

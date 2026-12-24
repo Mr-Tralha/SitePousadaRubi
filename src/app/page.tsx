@@ -72,11 +72,11 @@ export default function Pagina() {
       </header>
 
       <main id="conteudo">
-        <section id="inicio" className="relative isolate flex h-[72svh] min-h-[27rem] flex-col justify-end bg-mar text-white md:h-[78svh]">
+        <section id="inicio" className="relative isolate flex h-[72svh] min-h-[27rem] flex-col justify-end bg-mar text-white md:h-[78svh] deitado:h-auto deitado:min-h-[calc(100svh-4rem)] deitado:justify-start">
           <Image src={hero} alt="Vista aérea da baía da Maranduba, com a ilha e a faixa de areia" fill priority placeholder="blur" sizes="100vw" className="-z-10 object-cover object-[38%_50%]" />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#04252e]/90 via-[#04252e]/35 to-transparent to-75%" />
-          <div className="faixa pb-10 md:pb-28">
-            <h1 className="text-[2.75rem] leading-none tracking-tight md:text-7xl">Bem-vindo à <br />Pousada Rubi</h1>
+          <div className="faixa pb-10 md:pb-28 deitado:pb-24 deitado:pt-6">
+            <h1 className="text-[2.75rem] leading-none tracking-tight md:text-7xl deitado:text-4xl">Bem-vindo à <br className="deitado:hidden" />Pousada Rubi</h1>
             <p className="mt-4 max-w-md text-lg md:text-xl">
               Piscina, jardim e descanso em Ubatuba, a cerca de 850 metros da Praia do Sapê.
             </p>
@@ -109,7 +109,7 @@ export default function Pagina() {
                   carinho e hospitalidade.
                 </p>
               </div>
-              <dl className="mt-8 grid grid-cols-3 gap-4">
+              <dl className="mt-8 grid grid-cols-[auto_auto_1fr] gap-4 sm:grid-cols-3">
                 {[["12", "acomodações"], ["850 m", "da Praia do Sapê"], ["500 m²", "ou mais de área livre"]].map(([n, t]) => (
                   <div key={t} className="flex flex-col-reverse justify-end">
                     <dt className="text-sm leading-snug text-tinta-suave">{t}</dt>
@@ -286,7 +286,7 @@ export default function Pagina() {
             <Image src={logo} alt="" className="size-20" />
             <div>
               <p className="font-display text-2xl font-bold">Pousada Rubi</p>
-              <p className="text-white/85">{site.endereco.rua}, {site.endereco.bairro}<br />{site.endereco.cidade} - {site.endereco.uf}</p>
+              <p className="text-wrap text-white/85">{site.endereco.rua}, {site.endereco.bairro}<br />{site.endereco.cidade} - {site.endereco.uf}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-x-6">
@@ -297,9 +297,9 @@ export default function Pagina() {
         </div>
       </footer>
 
-      <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-tinta/15 bg-white pb-[env(safe-area-inset-bottom)] text-xs font-semibold lg:hidden">
+      <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-tinta/15 bg-white pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] text-xs font-semibold lg:hidden">
         {([[BedDouble, "Acomodações", "#acomodacoes"], [Images, "Fotos", "#fotos"], [MapPin, "Como chegar", "#localizacao"], [CalendarCheck, "Reservar", "#reservar"]] as const).map(([Icone, rotulo, href]) => (
-          <a key={href} href={href} className="flex h-16 flex-col items-center justify-center gap-1 last:bg-rubi last:text-white">
+          <a key={href} href={href} className="flex h-16 flex-col items-center justify-center gap-1 last:bg-rubi last:text-white active:opacity-70 deitado:h-12 deitado:flex-row deitado:gap-2">
             <Icone className="size-6" aria-hidden />{rotulo}
           </a>
         ))}
