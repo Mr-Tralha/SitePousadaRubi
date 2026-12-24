@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--fonte-titulo), "Trebuchet MS", sans-serif;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+  --color-rubi: #9a1026;
+  --color-rubi-escuro: #6d0a1b;
+  --color-parede: #ee5b1f;
+  --color-parede-claro: #ffe3d5;
+  --color-mar: #075466;
+  --color-mar-claro: #d4f0f2;
+  --color-tinta: #2b1015;
+  --color-tinta-suave: #6a4b50;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; color-scheme: light; }
+  body { @apply bg-white font-sans text-tinta antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-bold; text-wrap: balance; }
+  h2 { @apply text-[2rem] leading-[1.08] tracking-tight md:text-5xl; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-parede); outline-offset: 3px; }
+  dialog { max-width: none; max-height: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0s !important; }
+  }
+}
+
+@utility faixa { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+@utility secao { @apply py-16 md:py-24; }
+@utility botao {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold transition-colors;
+}
+@utility campo {
+  @apply block h-12 w-full min-w-0 appearance-none rounded-xl border border-tinta/25 bg-white px-3 text-base text-tinta;
+  &:is(select) {
+    padding-right: 2.25rem;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1015' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.1rem;
+  }
+}
+@utility sem-barra { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
