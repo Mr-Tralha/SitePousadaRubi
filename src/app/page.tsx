@@ -120,8 +120,13 @@ export default function Pagina() {
             </div>
             <div className="grid grid-cols-5 gap-3 md:gap-4">
               <Image src={piscina} alt="Piscina da pousada em frente às varandas" placeholder="blur" sizes="(min-width: 1024px) 540px, 100vw" className="col-span-5 aspect-3/2 rounded-3xl object-cover" />
-              <Image src={rede} alt="Rede na varanda" placeholder="blur" sizes="(min-width: 1024px) 320px, 60vw" className="col-span-3 h-full rounded-3xl object-cover" />
-              <Image src={quintal} alt="Jardim com balanços" placeholder="blur" sizes="(min-width: 1024px) 210px, 40vw" className="col-span-2 aspect-4/5 h-full rounded-3xl object-cover" />
+              {/* Sem h-full direto na foto: no iPhone ele mede o mosaico inteiro e a foto invade o texto. */}
+              <div className="relative overflow-hidden rounded-3xl col-span-3">
+                <Image src={rede} alt="Rede na varanda" fill placeholder="blur" sizes="(min-width: 1024px) 320px, 60vw" className="object-cover" />
+              </div>
+              <div className="relative overflow-hidden rounded-3xl col-span-2 aspect-4/5">
+                <Image src={quintal} alt="Jardim com balanços" fill placeholder="blur" sizes="(min-width: 1024px) 210px, 40vw" className="object-cover" />
+              </div>
             </div>
           </div>
         </section>
@@ -155,8 +160,12 @@ export default function Pagina() {
           <div className="faixa grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="grid grid-cols-5 gap-3 md:gap-4">
               <Image src={aptoSala} alt="Apartamento com bancada, camas e ventilador" placeholder="blur" sizes="(min-width: 1024px) 540px, 100vw" className="col-span-5 aspect-3/2 rounded-3xl object-cover" />
-              <Image src={aptoCozinha} alt="Cozinha do apartamento" placeholder="blur" sizes="(min-width: 1024px) 210px, 40vw" className="col-span-2 aspect-4/5 h-full rounded-3xl object-cover" />
-              <Image src={aptoQuarto} alt="Quarto do apartamento" placeholder="blur" sizes="(min-width: 1024px) 320px, 60vw" className="col-span-3 h-full rounded-3xl object-cover" />
+              <div className="relative overflow-hidden rounded-3xl col-span-2 aspect-4/5">
+                <Image src={aptoCozinha} alt="Cozinha do apartamento" fill placeholder="blur" sizes="(min-width: 1024px) 210px, 40vw" className="object-cover" />
+              </div>
+              <div className="relative overflow-hidden rounded-3xl col-span-3">
+                <Image src={aptoQuarto} alt="Quarto do apartamento" fill placeholder="blur" sizes="(min-width: 1024px) 320px, 60vw" className="object-cover" />
+              </div>
             </div>
             <div>
               <h2>Cinco apartamentos para trazer a família</h2>
@@ -247,7 +256,9 @@ export default function Pagina() {
                 <a href={mapas.waze} {...externo} className="botao border-2 border-mar text-mar hover:bg-mar hover:text-white">Waze</a>
               </div>
             </div>
-            <iframe src={mapas.embed} title="Mapa com a localização da Pousada Rubi" loading="lazy" className="h-80 w-full rounded-3xl border-0 bg-white lg:h-full lg:min-h-96" />
+            <div className="relative h-80 overflow-hidden rounded-3xl bg-white lg:h-auto lg:min-h-96">
+              <iframe src={mapas.embed} title="Mapa com a localização da Pousada Rubi" loading="lazy" className="absolute inset-0 size-full border-0" />
+            </div>
           </div>
         </section>
 
